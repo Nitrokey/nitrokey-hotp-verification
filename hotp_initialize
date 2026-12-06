@@ -23,21 +23,10 @@ else
   BRANDING="HOTP USB Security Dongle"
 fi
 
-if ! hotp_verification set "$SECRET_B32" "$PIN"; then
+if ! hotp_verification set "$SECRET_B32" "$PIN" "$COUNTER"; then
   echo "ERROR: Setting HOTP secret on $BRANDING failed!"
   exit 1
 fi
-
-i=9
-while [ "$i" -lt "$COUNTER" ]; do
-  echo "Updating counter to $i"
-  HOTP_CODE=$(hotp $i < "$SECRET")
-  if ! hotp_verification check "$HOTP_CODE" > /dev/null; then
-    echo "HOTP check failed for counter=$i, code=$HOTP_CODE"
-    exit 1
-  fi
-  i=$((i + 10))
-done
 
 HOTP_CODE=$(hotp "$COUNTER" < "$SECRET")
 if ! hotp_verification check "$HOTP_CODE" > /dev/null; then
