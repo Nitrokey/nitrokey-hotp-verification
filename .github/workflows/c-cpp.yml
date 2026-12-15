@@ -18,7 +18,7 @@ jobs:
           sudo apt-get -y install podman
           podman pull fedora:38
       - name: Get source
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           path: 'workdir'
       - name: Create container and run tests
