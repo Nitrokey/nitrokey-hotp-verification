@@ -16,15 +16,15 @@ jobs:
         run: |
           sudo apt update
           sudo apt-get -y install podman
-          podman pull fedora:38
+          podman pull fedora:45
       - name: Get source
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           path: 'workdir'
       - name: Create container and run tests
         run: |
           {
-              echo 'FROM fedora:38'
+              echo 'FROM fedora:45'
               echo 'RUN dnf -y update'
               echo 'RUN dnf -y install make gcc gcc-c++ git libusb1-devel cmake hidapi-devel meson libasan'
               echo 'COPY workdir workdir'
